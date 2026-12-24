@@ -1,0 +1,125 @@
+{
+ "game": {
+  "version": "1.21.11",
+  "loader": "0.20.1",
+  "java": 21,
+  "main": "net.minecraft.client.main.Main",
+  "assets": "29",
+  "files": 117,
+  "bytes": 125398234,
+  "held": 117,
+  "came now": 0
+ },
+ "glean": "0.7.0",
+ "machine": "arm64",
+ "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+ "census": {
+  "game": {
+   "classes": 10291,
+   "methods": 89557,
+   "with code": 86600,
+   "bytes": 3769778,
+   "instructions": 1738165,
+   "numbers only": 3943,
+   "uses": {
+    "objects": 81370,
+    "rows": 4367,
+    "closures": 16430,
+    "locks": 31,
+    "throws": 1876,
+    "writes": 14768,
+    "calls": 26576,
+    "fractions": 8252
+   }
+  },
+  "libraries": {
+   "classes": 28659,
+   "methods": 346291,
+   "with code": 326128,
+   "bytes": 11045204,
+   "instructions": 5752897,
+   "numbers only": 10545,
+   "uses": {
+    "objects": 315065,
+    "rows": 39849,
+    "closures": 6194,
+    "locks": 6503,
+    "throws": 32794,
+    "writes": 57352,
+    "calls": 78433,
+    "fractions": 20060
+   }
+  }
+ },
+ "braids": {
+  "tried": 352538,
+  "written": 59336,
+  "of the game": 11595,
+  "of its libraries": 47741,
+  "instructions": 218978,
+  "wires": 218978,
+  "largest": 622,
+  "bytecode": 564591,
+  "things laid": 91634,
+  "places written": 33366,
+  "worlds": 479,
+  "closed": 479,
+  "waits": {
+   "kinds": 121104,
+   "rows": 60047,
+   "held things": 29060,
+   "closures": 18953,
+   "catches": 17875,
+   "strings": 14438,
+   "cast": 11811,
+   "native": 5630,
+   "long": 4943,
+   "either": 3529,
+   "shape": 3115,
+   "missing": 932,
+   "curves": 744,
+   "calls itself": 513,
+   "waking with the whole game": 338,
+   "turns": 105,
+   "null": 65
+  }
+ },
+ "held": {
+  "numbers": {
+   "written": 1809,
+   "held": 1809,
+   "numbers": 57888,
+   "agree": 57888,
+   "fell": 2004,
+   "parted": 0
+  },
+  "things": {
+   "written": 57527,
+   "held": 57527,
+   "numbers": 4114116,
+   "agree": 4114116,
+   "fell": 86819,
+   "parted": 0
+  }
+ },
+ "back": 59336,
+ "asked": 14014592,
+ "wrong": 0,
+ "each": 32,
+ "not woken alone": {
+  "game: IllegalAccessException": 9,
+  "libraries: IllegalAccessException": 60,
+  "libraries: NoSuchFieldException": 5,
+  "libraries: NoClassDefFoundError": 231,
+  "libraries: UnsatisfiedLinkError": 9,
+  "game: NoSuchFieldException": 1,
+  "game: ExceptionInInitializerError": 4,
+  "game: NoClassDefFoundError": 2,
+  "libraries: ExceptionInInitializerError": 4,
+  "libraries: NullPointerException": 2,
+  "libraries: CompanionPluginError": 4,
+  "libraries: StoppedTheMachine": 7
+ },
+ "sample": null,
+ "seconds": 1106
+}

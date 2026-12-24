@@ -1,0 +1,7 @@
+# what the other launcher starts, read from its running game on the owner's machine. paths and versions only: no account field was read.
+version fabric-loader-0.20.1-1.21.11
+java 21 (zulu 21.0.11)
+jars 84 of 109: the game, its libraries and the loader. the other launcher's own 25 are left out
+assets 29
+natives lwjgl 3.3.3: glfw.dll, opengl32.dll to the nvidia driver, OpenAL.dll
+window 1280 by 720 on a screen of 2560 by 1080 that can do 75 and is set to 59

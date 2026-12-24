@@ -1,0 +1,17 @@
+probe/*.obj
+probe/*.lib
+probe/*.xz
+probe/*.b64
+probe/*.dll
+probe/ids.h
+probe/stubs.h
+probe/*.def
+__pycache__/
+native/*.obj
+native/*.lib
+native/*.dll
+native/*.def
+native/pointstubs.h
+shots/
+.build/
+native/softpoint-trace.map

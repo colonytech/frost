@@ -1,0 +1,13 @@
+# the game on softpoint, on the laptop's own screen, in the desk's session. no account, its own folder. softpoint.dll 45,056 bytes, sha256 63657afc5b7322c614ed1cd0970757943463223a5f556f6b7a79092dfb3b63f4.
+# steered by tools/world.txt: singleplayer and create world by pointer records, then w held, the mouse moved and escape pressed through the machine's own input.
+frames 8766
+records in 21 handed on 20 turned away 0
+window 1280 by 720
+screen 2560 by 1080 at 75 (set by us), at 59 before the game and after it
+device NVIDIA GeForce GTX 1050/PCIe/SSE2
+device version 3.3.0 NVIDIA 581.80
+pointer mode 3 in the world, 1 in the menus
+frames a second 55 while the world loaded
+seconds 184
+pictures 6
+game log: softspace joined the game; Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
