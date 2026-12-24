@@ -6,6 +6,8 @@ a launcher for minecraft that is the engine's compiler and its driver. it asks t
 
 `tools/engine.py` is the engine's compiler. a method is run once on names in place of numbers. every number it makes is given a wire and every instruction becomes a braid onto that wire. a choice becomes both ways, with the one taken read at the end. a loop is laid out turn by turn. a call is laid in where it is made, down into java's own library. where the method would have stopped with an error, a wire says so. glean reads each braid as a law of a closed world. then the braid and the java machine itself are handed the same numbers, the ends and the odd ones first, and the two answers are laid side by side to the last bit. `tools/Ask.java` is the question put to the java machine. `trace/engine.json` keeps the counts and nothing of the game.
 
+`python3 tools/engine.py port T` joins every world into two programs for the machine `T` names, and `tools/there.py` holds them on that machine against its own java.
+
 the words the engine is written in are glean's own: whole numbers of thirty-two and sixty-four bits carried around at the ends, and singles and doubles as the standard names them, since glean 0.7.0.
 
 `law/frost.lean` is the launcher's own world: where it stands, what it has asked for and what has come.

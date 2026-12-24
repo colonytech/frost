@@ -9,6 +9,7 @@
     back      one line: every braid run backwards, and its wires
     things    one line: the methods that read and write the things they are handed
     needs     what the rest waits for, by the word it waits for
+    port T    every world joined into two programs for the machine T names, to be held there by there.py against that machine's own java
 
 a method is run once on names in place of numbers. every number it makes is given a wire and every instruction becomes a braid
 onto that wire. a choice becomes both ways, with the one taken read at the end. a loop is laid out turn by turn. a call is laid
@@ -797,6 +798,27 @@ def make():
     kept.parent.mkdir(exist_ok=True); kept.write_text(json.dumps(face, indent=1) + '\n')
     for w in ('census', 'read', 'hold', 'things', 'back'): say(w)
 
+def port(target):
+    """every world joined into two programs for another machine: one that runs the braids, one that also looks at every number the theorem asks for"""
+    zig = os.environ.get('ZIG', str(Path.home() / '.local/share/zig/zig')); out = root / '.build/port' / target; out.mkdir(parents=True, exist_ok=True)
+    worlds = sorted(int(q.stem[1:]) for q in work.glob('b*.inc')); exe = '.exe' if 'windows' in target else ''; cpu = ['-mcpu=haswell'] if target.startswith('x86_64') else []
+    (out / 'main.c').write_text('#include <stdlib.h>\n' + ''.join(f'int run_{k}(void);\n' for k in worlds) + 'int main(int n, char **a) { switch (n > 1 ? atoi(a[1]) : -1) { '
+                                + ' '.join(f'case {k}: return run_{k}();' for k in worlds) + ' } return 2; }\n')
+    def one(job):
+        k, name, flags = job
+        r = sp.run([zig, 'cc', '-target', target, *cpu, *flags, '-w', f'-Dmain=run_{k}', '-I', work, '-c', work / f'b{k}.c', '-o', out / f'b{k}-{name}.o'], capture_output=True, text=True)
+        return r.stderr.strip().split('\n')[0][:200] if r.returncode else None
+    sizes = []
+    for name, flags in (('hold', ['-O2']), ('true', ['-O1', '-DGLEAN_TRUE'])):
+        with cf.ThreadPoolExecutor(6) as ex: bad = [b for b in ex.map(one, [(k, name, flags) for k in worlds]) if b]
+        if bad: print(f'port: {len(bad)} worlds were not built: {bad[0]}'); return
+        r = sp.run([zig, 'cc', '-target', target, *cpu, '-O2', '-w', out / 'main.c', *[out / f'b{k}-{name}.o' for k in worlds], '-o', out / f'frost-{name}{exe}', '-lm'], capture_output=True, text=True)
+        if r.returncode: print('port: not joined: ' + r.stderr.strip().split('\n')[0][:200]); return
+        for k in worlds: (out / f'b{k}-{name}.o').unlink()
+        sizes.append((out / f'frost-{name}{exe}').stat().st_size)
+    (out / 'plan.txt').write_text(' '.join(str(len(re.search(r'NA\[\] = \{([^}]*)\}', (work / f'b{k}.c').read_text()).group(1).split(', '))) for k in worlds) + '\n')
+    print(f'port: {len(worlds)} worlds joined for {target}: frost-hold{exe} {sizes[0]} bytes, frost-true{exe} {sizes[1]} bytes')
+
 def say(word):
     f = json.loads(kept.read_text()); c = f['census']; b = f['braids']; h = f['held']; g = c['game']; l = c['libraries']; n = g['with code'] + l['with code']; a = h['numbers']; t = h['things']
     if word == 'census':
@@ -816,4 +838,4 @@ def say(word):
 
 if __name__ == '__main__':
     word = sys.argv[1] if len(sys.argv) > 1 else 'read'
-    make() if word == 'make' else say(word)
+    make() if word == 'make' else port(sys.argv[2]) if word == 'port' else say(word)
