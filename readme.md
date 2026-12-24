@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/mark.svg">
+  <img alt="frost" src="assets/mark.svg" width="112">
+</picture>
+
 # frost
 
 a launcher for minecraft that is the engine's compiler and its driver. it asks the game's keepers for the game, bought and signed in to as always, reads the engine from its bytecode, writes it as braids in glean, and stands where the hardware stood. the aim is the whole game on reversible nested places and pbit banks, with no java machine running.
