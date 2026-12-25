@@ -1,7 +1,7 @@
 {
  "schema": "glean.graph.v1",
  "name": "frost: a launcher that is the engine's compiler and its driver",
- "says": "the same game the other launcher starts, bought and signed in to as always, with one difference: what it takes for its hardware is ours. softpoint stands where the window library stood and liquidlight where the gpu driver stood, each a closed world written in glean. the nodes below are not chosen by hand: the first of them measure the game itself, and every call it was seen to make is a node. erasure is proved and stays at the boundary. rates are measured on this laptop and stand in their own column, beside the gpu's own. no node says that it is done. frost goes further than standing where the hardware stood: it reads the engine itself from its bytecode and writes it as braids, method by method, each held against the java machine to the last bit, until no java machine runs.",
+ "says": "the same game the other launcher starts, bought and signed in to as always, with one difference: what it takes for its hardware is frost. softpoint stands where the window library stood and liquidlight where the gpu driver stood, each a closed world written in glean. the nodes below are not chosen by hand: the first of them measure the game itself, and every call it was seen to make is a node. erasure is proved and stays at the boundary. rates are measured on this laptop and stand in their own column, beside the gpu's own. no node says that it is done. frost goes further than standing where the hardware stood: it reads the engine itself from its bytecode and writes it as braids, method by method, each held against the java machine to the last bit, until no java machine runs.",
  "theorems": {
   "probe": "measured on the game itself: minecraft java 1.21.11 on fabric loader 0.20.1, started on probe/probe.c in place of its window library and its gpu driver (trace/title.txt)",
   "a0": "contraction of a flow: where the look respects the flow, the look after n steps is n reduced steps after the look (aquarius 2.2.0, theorem a0)",
@@ -42,7 +42,7 @@
   {
    "id": "p.title",
    "of": "measure",
-   "does": "the game starts on our library and reaches a steady title screen, and every call it makes is written down",
+   "does": "the game starts on the probe library and reaches a steady title screen, and every call it makes is written down",
    "needs": [
     "p.names"
    ],
@@ -1086,7 +1086,7 @@
      "tools/trace.py",
      "point-world"
     ],
-    "says": "^point-world: [0-9]+ frames, [0-9]+ records in, [0-9]+ handed on, 0 turned away, screen 2560 by 1080 at 75 set by us, device .+$"
+    "says": "^point-world: [0-9]+ frames, [0-9]+ records in, [0-9]+ handed on, 0 turned away, screen 2560 by 1080 at 75 set by softpoint, device .+$"
    }
   },
   {
@@ -2973,7 +2973,7 @@
   {
    "id": "s.same",
    "of": "screen",
-   "does": "the title screen through our device is the title screen through the gpu",
+   "does": "the title screen through liquidlight is the title screen through the gpu",
    "needs": [
     "w.device"
    ],
@@ -3233,7 +3233,7 @@
   {
    "id": "l.start",
    "of": "launcher",
-   "does": "it names our library for the window and for the device, and starts the game",
+   "does": "it names the frost library for the window and for the device, and starts the game",
    "needs": [
     "l.owns",
     "l.files",

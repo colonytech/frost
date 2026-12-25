@@ -18,7 +18,7 @@ elif what.startswith('point-'):
     g = lambda pat: re.search(pat, t, re.M)
     frames = g('^frames ([0-9]+)').group(1); r = g('^records in ([0-9]+) handed on ([0-9]+) turned away ([0-9]+)')
     sc = g('^screen ([0-9]+) by ([0-9]+) at ([0-9]+) .set by us.'); dev = g('^device (.+)$').group(1)
-    print(f'{what}: {frames} frames, {r.group(1)} records in, {r.group(2)} handed on, {r.group(3)} turned away, screen {sc.group(1)} by {sc.group(2)} at {sc.group(3)} set by us, device {dev}')
+    print(f'{what}: {frames} frames, {r.group(1)} records in, {r.group(2)} handed on, {r.group(3)} turned away, screen {sc.group(1)} by {sc.group(2)} at {sc.group(3)} set by softpoint, device {dev}')
 elif what == 'programs':
     law = root / 'law/light.lean'
     have = len(re.findall(r'^law program_[0-9a-f]{16}\b', law.read_text(), re.M)) if law.exists() else 0

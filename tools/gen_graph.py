@@ -38,7 +38,7 @@ OUT = "one frame of pixels out"
 SHAPE = r"[0-9]+ frames, [0-9]+ device calls and [0-9]+ window calls, [0-9]+ programs$"
 
 node("p.names", "measure", "the names the game's own bindings look up: 128 for the window and 345 for the device", ["probe"], says(["python3", "tools/trace.py", "names"], r"^names: 128 window and 345 device$"), measures="names looked up")
-node("p.title", "measure", "the game starts on our library and reaches a steady title screen, and every call it makes is written down", ["probe"], says(["python3", "tools/trace.py", "title"], r"^title: " + SHAPE), needs=["p.names"], measures="frames, calls and programs")
+node("p.title", "measure", "the game starts on the probe library and reaches a steady title screen, and every call it makes is written down", ["probe"], says(["python3", "tools/trace.py", "title"], r"^title: " + SHAPE), needs=["p.names"], measures="frames, calls and programs")
 node("p.world", "measure", "the same inside a world: terrain, sky, creatures, the hand", ["probe"], says(["python3", "tools/trace.py", "world"], r"^world: " + SHAPE), needs=["p.title"], measures="frames, calls and programs")
 node("p.server", "measure", "the same on a server, through a fight", ["probe"], says(["python3", "tools/trace.py", "server"], r"^server: " + SHAPE), needs=["p.world"], measures="frames, calls and programs")
 
@@ -51,7 +51,7 @@ for name, count in row("window"):
     erases = "touch records in, the same whatever they set going" if name in touch else OUT if name == "SwapBuffers" else "0 bits"
     node("w." + name, "softpoint", f"glfw{name}: the game calls it {count:,} times before its title screen is steady", ["probe", "glean.returns"], says(["python3", "tools/point.py", name], rf"^{name}: answered, by .*, world closed$"), needs=["w.printed"], erases=erases)
 node("w.run", "softpoint", "the game on softpoint on the laptop's own screen: a world made and entered, walked and looked around by the machine's own keys and mouse, the pause screen, and out", ["probe", "a14,a15,a22a"],
-     says(["python3", "tools/trace.py", "point-world"], r"^point-world: [0-9]+ frames, [0-9]+ records in, [0-9]+ handed on, 0 turned away, screen 2560 by 1080 at 75 set by us, device .+$"),
+     says(["python3", "tools/trace.py", "point-world"], r"^point-world: [0-9]+ frames, [0-9]+ records in, [0-9]+ handed on, 0 turned away, screen 2560 by 1080 at 75 set by softpoint, device .+$"),
      needs=["w." + n for n, _ in row("window")], erases="one touch record in for each thing the machine said", measures="frames, records, the screen's mode and the device that drew")
 node("w.device", "softpoint", "the frame that goes out is liquidlight's and not the gpu's", ["a20"], says(["python3", "tools/trace.py", "point-own"], r"^point-own: .* device liquidlight$"), needs=["w.run", "d.blit"], erases=OUT, measures="the device that drew")
 
@@ -88,7 +88,7 @@ for id, does, kind, names, by, needs, erases in P:
     node("d." + id, "liquidlight", does, by, {"seal": D, kind: names}, needs=["d." + n for n in needs], erases=erases)
 
 # the screen
-node("s.same", "screen", "the title screen through our device is the title screen through the gpu", ["probe", "ledger"], says(["make", "-s", "screen.same"], r"^screen: the title differs from the gpu's in [0-9]+ of 2764800 pixels, within [0-9]+$"), needs=["w.device"], erases=OUT, measures="pixels that differ")
+node("s.same", "screen", "the title screen through liquidlight is the title screen through the gpu", ["probe", "ledger"], says(["make", "-s", "screen.same"], r"^screen: the title differs from the gpu's in [0-9]+ of 2764800 pixels, within [0-9]+$"), needs=["w.device"], erases=OUT, measures="pixels that differ")
 node("s.lanes", "screen", "pixels leave a band at a time, on any of the eight threads, and the picture is the same", ["a24"], says(["make", "-s", "screen.lanes"], r"^screen: 0 pixels differ on 1, 2, 4 and 8 lanes$"), needs=["s.same"], erases=OUT, measures="pixels that differ")
 node("s.rest", "screen", "a frame that is the frame before asks for nothing", ["a0", "glean.sight"], says(["make", "-s", "screen.rest"], r"^screen: at rest 0 pixels are asked for$"), needs=["s.same"], erases="0 bits, and no frame out", measures="pixels asked at rest")
 node("s.full", "screen", "the whole screen at its top rate: 2560 by 1080, 75 a second", ["ledger"], says(["make", "-s", "screen.full"], r"^screen: [0-9.]+ ms a frame at 2560x1080 on 8 lanes, within 13\.33$"), needs=["s.lanes", "s.rest"], erases=OUT, measures="ms a frame on this laptop, beside the gpu's own ms for the same frame")
@@ -105,7 +105,7 @@ L = [
  ("signin", "sign-in is the official one, in the player's own browser. the launcher never sees a password", says(["python3", "tools/launch.py", "signin"], r"^signin: the official flow, and no password field anywhere in the launcher$"), ["same"]),
  ("owns", "the game starts only for an account that owns it", says(["python3", "tools/launch.py", "owns"], r"^owns: refused without the entitlement, started with it$"), ["signin"]),
  ("files", "every file it starts is the official one, checked against the digest in the official list", says(["python3", "tools/launch.py", "files"], r"^files: [0-9]+ of [0-9]+ as the official list has them$"), ["same"]),
- ("start", "it names our library for the window and for the device, and starts the game", says(["python3", "tools/launch.py", "start"], r"^start: the game is up on softpoint and liquidlight$"), ["owns", "files", "e.module", "s.full"]),
+ ("start", "it names the frost library for the window and for the device, and starts the game", says(["python3", "tools/launch.py", "start"], r"^start: the game is up on softpoint and liquidlight$"), ["owns", "files", "e.module", "s.full"]),
  ("screen", "while the game is up the screen runs at its top rate, and is put back as it was after", says(["python3", "tools/launch.py", "screen"], r"^screen: 75 while it runs, as before after$"), ["start"]),
  ("quit", "closing it leaves nothing behind: no task, no changed setting, no file outside its folder", says(["python3", "tools/launch.py", "quit"], r"^quit: nothing left behind$"), ["start", "e.system"]),
 ]
@@ -160,7 +160,7 @@ node("j.machine", "machine", "the engine entire in softspace: every method the g
      EN("whole", r"^whole: every method reached from the game's start is a braid, [0-9]+ of them, and the game is up with no java machine$"), needs=["j.tick", "j.pace", "l.start"], erases="0 bits at every depth")
 
 G = {"schema": "glean.graph.v1", "name": "a launcher that is the driver",
-     "says": "the same game the other launcher starts, bought and signed in to as always, with one difference: what it takes for its hardware is ours. softpoint stands where the window library stood and liquidlight where the gpu driver stood, each a closed world written in glean. the nodes below are not chosen by hand: the first of them measure the game itself, and every call it was seen to make is a node. erasure is proved and stays at the boundary. rates are measured on this laptop and stand in their own column, beside the gpu's own. no node says that it is done.",
+     "says": "the same game the other launcher starts, bought and signed in to as always, with one difference: what it takes for its hardware is frost. softpoint stands where the window library stood and liquidlight where the gpu driver stood, each a closed world written in glean. the nodes below are not chosen by hand: the first of them measure the game itself, and every call it was seen to make is a node. erasure is proved and stays at the boundary. rates are measured on this laptop and stand in their own column, beside the gpu's own. no node says that it is done.",
      "theorems": T, "nodes": N}
 G["name"] = "frost: a launcher that is the engine's compiler and its driver"
 G["says"] += " frost goes further than standing where the hardware stood: it reads the engine itself from its bytecode and writes it as braids, method by method, each held against the java machine to the last bit, until no java machine runs."

@@ -28,7 +28,7 @@ the braids are printed as c by glean, so they build wherever c builds. they are 
 
 ## the hardware
 
-the same game another launcher starts, on hardware that is ours: softpoint where the window library stood, liquidlight where the gpu driver stood, each a closed world written in glean.
+the same game another launcher starts, on frost hardware: softpoint where the window library stood, liquidlight where the gpu driver stood, each a closed world written in glean.
 
 `probe/` is the meter. it stands in for both libraries, answers the game with the least that is true of a 3.3 core device, draws nothing, and writes down every call. `trace/` is what it measured on the game itself. `graph.json` is built from that trace: every call the game was seen to make is a node. `python3 stack/glean/graph.py graph.json --write GRAPH.md` works out what has passed.
 
